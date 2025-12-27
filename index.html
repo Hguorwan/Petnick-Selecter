@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pet Nickname Guide</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff9f0;
+    color: #333;
+    padding: 20px;
+  }
+  h1 {
+    color: #ff6f61;
+  }
+  select {
+    padding: 8px;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  .nickname-section {
+    background-color: #ffeedd;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  .nickname-section h2 {
+    margin-top: 0;
+    color: #ff4c4c;
+  }
+  ul {
+    columns: 2;
+    margin: 0;
+    padding-left: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🐾 Pet Nickname Selector 🐾</h1>
+
+<label for="petSelect">Choose a pet:</label>
+<select id="petSelect">
+  <option value="busya">Буся (Buся)</option>
+  <option value="hamish">Hamish</option>
+  <option value="frosty">Frosty</option>
+</select>
+
+<div id="nicknameDisplay" class="nickname-section">
+  <h2>Pick a pet to see nicknames!</h2>
+</div>
+
+<script>
+const pets = {
+  busya: {
+    latin: "Busya / Bushechka",
+    friendlyPron: "BOO-sya / BOO-shech-ka",
+    ipa: "/ˈbu.sʲa/ /ˈbu.ʃɛt͡ʃ.kɑ/",
+    nicknames: [
+      "Busya", "Bushechka", "Bushi", "Bubi", "Bun Bun", "Busik", "Businka",
+      "Bunushka", "Bubsy", "Buska", "Bunchek", "Bubushka", "Busyushka",
+      "Bunok", "Busyok", "Busita", "Busita", "Busyulya", "Buska-mushka",
+      "Busunya", "Bubulya", "Bunny-Bus", "Buchka", "Bushechik", "Bubuchka"
+    ]
+  },
+  hamish: {
+    latin: "Hamish / Mish",
+    friendlyPron: "HA-mish / MISH",
+    ipa: "/ˈhæ.mɪʃ/ /mɪʃ/",
+    nicknames: [
+      "Mish", "Mishenchyk", "Mishyk", "Mishun'ka", "Mishko", "Mishenyatko",
+      "Mishok", "Mishchyk", "Mishy", "Mishonka", "Mishulya", "Mishatko",
+      "Mishinko", "Mishka", "Mishutka", "Mishen'ka", "Mishchyk-Mish",
+      "Little Mish", "Mishito", "Mishun", "Mishie", "Mishman", "Mishlet",
+      "Mishitochka", "Mishyushka"
+    ]
+  },
+  frosty: {
+    latin: "Frosty",
+    friendlyPron: "FRAW-stee",
+    ipa: "/ˈfrɔː.sti/",
+    nicknames: [
+      "Frosty", "Frostik", "Froshka", "Frosti", "Frostlet", "Froshik",
+      "Frostykins", "Froshuna", "Frostito", "Frostun", "Frostie-Pie",
+      "Froshlet", "Froshkin", "Frostyk", "Frostman", "Frostitochka",
+      "Froshy", "Froshbun", "Frostula", "Froshito", "Frostimo", "Froshun",
+      "Frostykun", "Frostikito", "Froshyuk", "Froshuk"
+    ]
+  }
+};
+
+const select = document.getElementById('petSelect');
+const display = document.getElementById('nicknameDisplay');
+
+select.addEventListener('change', () => {
+  const pet = pets[select.value];
+  display.innerHTML = `
+    <h2>Pet: ${select.options[select.selectedIndex].text}</h2>
+    <p><strong>Latin Names:</strong> ${pet.latin}</p>
+    <p><strong>Friendly Pronunciation:</strong> ${pet.friendlyPron}</p>
+    <p><strong>IPA Pronunciation:</strong> ${pet.ipa}</p>
+    <h3>Nicknames:</h3>
+    <ul>${pet.nicknames.map(n => `<li>${n}</li>`).join('')}</ul>
+  `;
+});
+
+// Show default
+select.dispatchEvent(new Event('change'));
+</script>
+
+</body>
+</html>
